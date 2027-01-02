@@ -633,8 +633,11 @@ window.createTexturedTrail = async function createTexturedTrail(stage, route) {
   starGeometry.center();
   const gold = standard({ color: "#fbd48c", emissive: "#bb7032", emissiveIntensity: .68, roughness: .34, metalness: .21 });
   const silverStar = standard({ color: "#ddefff", emissive: "#8bb2d2", emissiveIntensity: .75, roughness: .32, metalness: .16, transparent: true });
-  const projectStar = new T.Mesh(starGeometry, gold);
-  stars.add(projectStar);
+  const projectStars = Array.from({ length: route.projectStarCount }, () => {
+    const model = new T.Mesh(starGeometry, gold.clone());
+    stars.add(model);
+    return model;
+  });
   const backgroundStars = Array.from({ length: 23 }, (_, i) => {
     const model = new T.Mesh(starGeometry, silverStar);
     const entry = { model, x: .08 + random() * .88, y: .08 + random() * .83, depth: 165 + 13 * i, size: .75 + random() * 1.9, phase: random() * 6.28 };
@@ -645,6 +648,8 @@ window.createTexturedTrail = async function createTexturedTrail(stage, route) {
 
   return {
     dispose() {
+      for (const model of projectStars) model.material.dispose();
+      gold.dispose();
       reflections.dispose();
       renderer.dispose();
       renderer.domElement.remove();
@@ -652,7 +657,7 @@ window.createTexturedTrail = async function createTexturedTrail(stage, route) {
     draw(view) {
       if (renderer.getContext().isContextLost()) throw new Error("The 3D context was lost");
       const { width, height, unit, centerX, centerY, terrainTop, x, z, elevation, pitch, yaw, lakeAt, bridgeAt, carAt,
-        darkness, sunset, ratio, starX, starY, skyHeight, time, bridgeWalk, summit, cast, lakeInFrame } = view;
+        darkness, sunset, ratio, projectPoints, skyHeight, skyOffset, time, bridgeWalk, summit, cast, lakeInFrame } = view;
       if (!width || !height || !unit) return;
       if (renderer.domElement.width !== width || renderer.domElement.height !== height) renderer.setSize(width, height, false);
 
@@ -702,16 +707,21 @@ window.createTexturedTrail = async function createTexturedTrail(stage, route) {
         silverStar.opacity = Math.min(1, (darkness - .5) * 2.4);
         for (const { model, x: across, y: down, depth: distance, size, phase } of backgroundStars) {
           const bounce = Math.sin(time * .00084 + phase) * 3.5 * ratio;
-          placeStar(model, width * across, skyHeight * down + bounce, distance);
+          placeStar(model, width * across, skyOffset + skyHeight * down + bounce, distance);
           model.scale.setScalar(size * ratio / unit);
           model.rotation.set(.35, Math.sin(time * .00055 + phase) * .74, phase);
         }
-        projectStar.visible = darkness >= .9;
-        placeStar(projectStar, starX, starY, 292);
-        projectStar.scale.setScalar(10.5 * ratio / unit);
-        projectStar.quaternion.copy(camera.quaternion);
-        projectStar.rotateY(Math.sin(time * .00125) * .54);
-        projectStar.rotateZ(Math.sin(time * .0007) * .12);
+        for (const [index, model] of projectStars.entries()) {
+          const point = projectPoints[index];
+          model.visible = Boolean(point);
+          if (!point) continue;
+          placeStar(model, point[0], point[1], 292);
+          model.material.emissiveIntensity += ((point[2] ? 1.55 : .68) - model.material.emissiveIntensity) * .28;
+          model.scale.setScalar((index % 2 ? 8.5 : 10.5) * ratio / unit);
+          model.quaternion.copy(camera.quaternion);
+          model.rotateY(Math.sin(time * .00125 + index * .67) * .54);
+          model.rotateZ(Math.sin(time * .0007 + index * .87) * .12);
+        }
       }
       renderer.clear();
       renderer.setScissor(0, 0, width, height - terrainTop);

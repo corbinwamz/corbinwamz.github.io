@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Software projects by Corbin Wamsley in cloud development, personal finance, AI-assisted study, and web development.">
   <title>Projects · Portfolio</title>
   <link rel="stylesheet" href="../styles.css">
   <script src="../content.js" defer></script>
@@ -14,13 +15,51 @@
     <a class="brand" href="../index.html" data-name><span class="blaze" aria-hidden="true"></span><span>Portfolio</span></a>
     <nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../projects/index.html" aria-current="page">Projects</a><a href="../learning.html">Learning</a><a href="../about.html">About</a></nav>
   </header>
-  <main id="main" class="wrap reading-page">
-    <h1>Projects</h1>
-    <article class="project-list-item">
-      <p class="kicker">BYU–Idaho Hackathon · Second place</p>
-      <h2><a href="runman/index.html">Runman <span aria-hidden="true">↗</span></a></h2>
-      <p>A digital Walkman for making and sharing personalized virtual tapes. I worked on the backend and AWS integration.</p>
-    </article>
+  <main id="main" class="wrap reading-page projects-page">
+    <div class="projects-heading">
+      <h1>Projects</h1>
+      <a class="github-link" data-link="github" aria-label="Corbin Wamsley on GitHub" aria-disabled="true"><img src="../media/icons/github.svg" alt="" width="24" height="24"></a>
+    </div>
+    <section class="project-section" id="runman" aria-labelledby="runman-title">
+      <h2 id="runman-title">Runman</h2>
+      <p>A digital Walkman for making and sharing virtual tapes. Upload your music, decorate a tape with stickers, and send it to friends.</p>
+      <dl class="project-facts">
+        <div><dt>My role</dt><dd>Backend development and AWS integration</dd></div>
+        <div><dt>Result</dt><dd>Second place at the BYU–Idaho Hackathon</dd></div>
+      </dl>
+      <div class="project-links">
+        <a class="text-link" data-link="runman.demo" aria-disabled="true">Watch the Runman demo <span aria-hidden="true">↗</span></a>
+        <a class="github-link" data-link="runman.repository" aria-label="Runman repository on GitHub" aria-disabled="true"><img src="../media/icons/github.svg" alt="" width="22" height="22">GitHub</a>
+      </div>
+    </section>
+
+    <section class="project-section" id="shepherd" aria-labelledby="shepherd-title">
+      <h2 id="shepherd-title">Shepherd</h2>
+      <p>My four-person team built a full-stack web app in 24 hours using HTML, CSS, JavaScript, and Firebase. I took the initiative to help divide responsibilities and coordinate tasks under the deadline.</p>
+      <p>We placed second out of more than 30 teams at a schoolwide hackathon. We used AI agents sparingly during development.</p>
+      <a class="github-link" href="https://github.com/neilpack/Shepherd" aria-label="Shepherd repository on GitHub"><img src="../media/icons/github.svg" alt="" width="22" height="22">GitHub</a>
+    </section>
+
+    <section class="project-section" id="budget" aria-labelledby="budget-title">
+      <h2 id="budget-title">Personal Finance Budget Application</h2>
+      <p>I scoped, designed, and built this budgeting app independently. I wrote the JavaScript frontend and C# backend in ASP.NET Core, including the REST API and data models.</p>
+      <p>I integrated Plaid to connect bank accounts and import live transactions, then tested and debugged the full pipeline to check that the imported data was accurate.</p>
+      <a class="github-link" href="https://github.com/corbinwamz/MyBudgetApp" aria-label="Personal Finance Budget Application repository on GitHub"><img src="../media/icons/github.svg" alt="" width="22" height="22">GitHub</a>
+    </section>
+
+    <section class="project-section" id="study-notebook" aria-labelledby="notebook-title">
+      <h2 id="notebook-title">AI-Powered Study Notebook</h2>
+      <p>I built a note-taking app with HTML, CSS, and JavaScript and designed how it saves and retrieves notes in MongoDB. The app uses Gemini to generate practice tests and quizzes from saved notes.</p>
+      <p>I kept AI assistance to a minimum while writing the code so I could learn how to build an API from scratch.</p>
+      <a class="github-link" href="https://github.com/corbinwamz/HomeworkHelper" aria-label="AI-Powered Study Notebook repository on GitHub"><img src="../media/icons/github.svg" alt="" width="22" height="22">GitHub</a>
+    </section>
+
+    <section class="project-section" id="window-biz" aria-labelledby="window-biz-title">
+      <h2 id="window-biz-title">The Window Biz</h2>
+      <p>A colleague and I built a responsive website for a window-washing business using HTML, CSS, and JavaScript. The site showcases its services and includes a custom pricing calculator.</p>
+      <p>I gathered feedback directly from the client and revised the site with my colleague until the client was happy with it. We also fixed sizing and button issues on mobile.</p>
+      <a class="github-link" href="https://github.com/WindowPros/The-Window-Biz" aria-label="The Window Biz repository on GitHub"><img src="../media/icons/github.svg" alt="" width="22" height="22">GitHub</a>
+    </section>
   </main>
   <footer class="site-footer wrap">
     <p data-name><span>Portfolio</span></p>
