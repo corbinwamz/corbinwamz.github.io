@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Corbin Wamsley · My Portfolio</title>
+  <link rel="icon" href="media/icons/trail-blaze.svg" type="image/svg+xml">
   <meta name="description" content="Corbin Wamsley’s portfolio of software development, AI, and life outdoors.">
   <script src="content.js" defer></script>
   <script src="site.js" defer></script>
@@ -66,7 +67,7 @@
       .stop:first-child { padding-top: 38svh; }
     }
     .lake-title { max-width: 11ch; font-size: clamp(2.15rem, 5.05vw, 6.4rem); }
-    .lake-subtitle { margin-top: .65rem; color: var(--dim); font-size: clamp(1.18rem, 2vw, 1.6rem); }
+    .lake-subtitle { margin-top: .65rem; margin-inline-start: clamp(.5rem, 2vw, 1.5rem); color: var(--dim); font-size: clamp(1.18rem, 2vw, 1.6rem); }
     .scroll-cue { position: absolute; bottom: 1.5rem; left: var(--copy-inset); display: flex; align-items: center; gap: .65rem; color: #33473b; font-size: .9rem; font-weight: 600; }
     .scroll-cue::before { content: ""; width: .55rem; height: .55rem; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-.15rem) rotate(45deg); }
     .note { width: fit-content; max-width: min(29ch, 100%); }
@@ -172,7 +173,7 @@
         <section class="stop stop--below-ridge" aria-labelledby="learning-title" inert>
           <div class="note waypoint-note">
             <h2 id="learning-title">What I’m learning</h2>
-            <p>What I’m exploring in software development and AI.</p>
+            <p>I’m building an agent harness that runs supported models on my NPU with OpenVINO.</p>
             <a class="button" href="learning.html">Read my learning notes <span aria-hidden="true">→</span></a>
           </div>
         </section>
