@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · Portfolio</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="about.css">
   <script src="content.js" defer></script>
   <script src="site.js" defer></script>
+  <script src="about.js" defer></script>
 </head>
 <body data-site-root="./">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -14,15 +16,51 @@
     <a class="brand" href="index.html" data-name><span class="blaze" aria-hidden="true"></span><span>Portfolio</span></a>
     <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="projects/index.html">Projects</a><a href="learning.html">Learning</a><a href="about.html" aria-current="page">About</a></nav>
   </header>
-  <main id="main" class="wrap reading-page">
-    <h1>About</h1>
-    <p>Outside of programming, I love backpacking and traveling.</p>
-    <section class="section" aria-labelledby="travel-heading">
-      <h2 id="travel-heading">Travel photos</h2>
-      <div class="gallery travel-gallery" data-gallery="travelPhotos">
-        <p class="media-slot">Travel photo 1</p>
-        <p class="media-slot">Travel photo 2</p>
+  <main id="main" class="about-page">
+    <div class="about-intro">
+      <div class="wrap about-intro-copy">
+        <h1>More about me</h1>
+        <p>Hello, I’m Corbin Wamsley. I’m originally from Atlanta, Georgia, and I’m pursuing a bachelor’s degree in computer science at BYU–Idaho. I’ve worked on backend development and AWS, and I’m exploring what I can build with AI.</p>
       </div>
+    </div>
+    <section class="about-section wrap" aria-labelledby="travel-heading" data-photo-gallery>
+      <div class="about-section-heading">
+        <div>
+          <h2 id="travel-heading">Backpacking &amp; travel</h2>
+          <p>Outside of programming, I love backpacking and traveling. Some of my favorite ways to explore are on foot.</p>
+        </div>
+        <button class="photo-toggle" type="button" aria-controls="travel-band" hidden>Pause photos</button>
+      </div>
+      <div class="photo-band" id="travel-band" tabindex="0" role="region" aria-labelledby="travel-heading" hidden>
+        <div class="photo-track"><div class="photo-loop" data-gallery="travelPhotos"></div></div>
+      </div>
+    </section>
+    <section class="about-section about-events wrap" aria-labelledby="events-heading">
+      <h2 id="events-heading">Hackathons &amp; events</h2>
+      <article class="about-event" data-photo-gallery>
+        <div class="about-section-heading">
+          <div>
+            <h3 id="runman-heading">Runman</h3>
+            <p>My team placed second at the BYU–Idaho Hackathon with a digital take on the Walkman. I worked on the backend and AWS integration.</p>
+          </div>
+          <button class="photo-toggle" type="button" aria-controls="runman-band" hidden>Pause photos</button>
+        </div>
+        <div class="photo-band" id="runman-band" tabindex="0" role="region" aria-labelledby="runman-heading" hidden>
+          <div class="photo-track"><div class="photo-loop" data-gallery="runman.photos"></div></div>
+        </div>
+      </article>
+      <article class="about-event" data-photo-gallery>
+        <div class="about-section-heading">
+          <div>
+            <h3 id="shepherd-heading">Shepherd</h3>
+            <p>My four-person team placed second out of more than 30 teams at a schoolwide hackathon. We built a full-stack web app in 24 hours using HTML, CSS, JavaScript, and Firebase. I helped divide the work and coordinate tasks under the deadline.</p>
+          </div>
+          <button class="photo-toggle" type="button" aria-controls="shepherd-band" hidden>Pause photos</button>
+        </div>
+        <div class="photo-band" id="shepherd-band" tabindex="0" role="region" aria-labelledby="shepherd-heading" hidden>
+          <div class="photo-track"><div class="photo-loop" data-gallery="shepherd.photos"></div></div>
+        </div>
+      </article>
     </section>
   </main>
   <footer class="site-footer wrap">

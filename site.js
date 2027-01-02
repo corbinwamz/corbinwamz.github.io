@@ -58,24 +58,4 @@
     document.querySelector('[data-empty="learning"]').hidden = true;
     learning.hidden = false;
   }
-
-  const demo = document.querySelector('[data-demo]');
-  const demoPath = content.runman.demo.trim();
-  if (demo && demoPath) {
-    if (/\.(mp4|webm|ogv)([?#].*)?$/i.test(demoPath)) {
-      const video = document.createElement('video');
-      video.src = siteUrl(demoPath);
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = 'metadata';
-      video.setAttribute('aria-label', 'Runman demo video');
-      demo.replaceChildren(video);
-    } else {
-      const link = document.createElement('a');
-      link.href = siteUrl(demoPath);
-      link.className = 'text-link';
-      link.textContent = 'Watch the demo video ↗';
-      demo.replaceChildren(link);
-    }
-  }
 })();

@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Corbin Wamsley · Software development &amp; AI</title>
+  <title>Corbin Wamsley · My Portfolio</title>
   <meta name="description" content="Corbin Wamsley’s portfolio of software development, AI, and life outdoors.">
   <script src="content.js" defer></script>
   <script src="site.js" defer></script>
@@ -66,7 +66,7 @@
       .stop:first-child { padding-top: 38svh; }
     }
     .lake-title { max-width: 11ch; font-size: clamp(2.15rem, 5.05vw, 6.4rem); }
-    .lake-title span { white-space: nowrap; }
+    .lake-subtitle { margin-top: .65rem; color: var(--dim); font-size: clamp(1.18rem, 2vw, 1.6rem); }
     .scroll-cue { position: absolute; bottom: 1.5rem; left: var(--copy-inset); display: flex; align-items: center; gap: .65rem; color: #33473b; font-size: .9rem; font-weight: 600; }
     .scroll-cue::before { content: ""; width: .55rem; height: .55rem; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-.15rem) rotate(45deg); }
     .note { width: fit-content; max-width: min(29ch, 100%); }
@@ -81,10 +81,24 @@
     .night-copy p { margin-top: .55rem; color: var(--dim); }
     .header-sky { position: fixed; z-index: 8; top: var(--header); left: 0; right: 0; height: clamp(5.5rem, 14svh, 9rem); pointer-events: none; opacity: var(--sky-opacity, 0); }
     .sky-speck { position: absolute; width: var(--size); height: var(--size); border-radius: 50%; background: #e5ebef; opacity: var(--shine); box-shadow: 0 0 7px #b3cbe55e; }
-    .project-star { position: absolute; z-index: 1; top: 39%; left: 76%; width: 3rem; height: 3rem; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: radial-gradient(circle, #ffe3a1cc 1%, #ffeabd38 26%, transparent 69%); cursor: pointer; transition: background-color .22s ease; }
+    .project-star { position: absolute; z-index: 1; width: 3rem; height: 3rem; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))); border: 0; border-radius: 50%; background: radial-gradient(circle, #ffe3a1cc 1%, #ffeabd38 26%, transparent 69%); cursor: pointer; transition: background-color .22s ease; }
     .project-star::before { content: ""; position: absolute; inset: 13px; background: #ffdfa0; clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0 50%, 38% 37%); }
     .trail-webgl .sky-speck, .trail-webgl .project-star::before { display: none; }
-    .project-star:hover, .project-star[aria-expanded=true] { background-color: #ffd57555; }
+    .project-star::after {
+      content: ""; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, #ffe8ac80 0%, #ffd58542 31%, transparent 70%);
+      opacity: 0; transition: opacity .24s ease;
+    }
+    .project-star-label {
+      position: absolute; z-index: 1; top: 50%; left: calc(100% - .2rem); width: max-content; max-width: min(13rem, calc(50vw - 3rem));
+      color: #fff1d2; font: 600 clamp(.82rem, 1.3vw, 1rem)/1.15 var(--head); text-align: left;
+      text-shadow: 0 1px 4px #0c121e, 0 0 9px #0c121e; pointer-events: none;
+      opacity: 0; transform: translate(-.3rem, -50%); transition: opacity .24s ease, transform .24s ease;
+    }
+    .project-star:nth-of-type(n+3) .project-star-label { right: calc(100% - .2rem); left: auto; text-align: right; transform: translate(.3rem, -50%); }
+    .project-star:is([data-nearby], :focus-visible) { z-index: 2; }
+    .project-star:is([data-nearby], :focus-visible)::after { opacity: .72; }
+    .project-star:is([data-nearby], :focus-visible) .project-star-label { opacity: .66; transform: translate(0, -50%); }
     .project-star:focus-visible, .night-text :focus-visible { outline-color: #f1d492; }
     .project-details { position: relative; width: min(22rem, 100%); margin-top: 1.2rem; }
     .project-details h3 { margin-right: 2rem; font-size: 1.65rem; }
@@ -97,9 +111,8 @@
       .stop { padding-top: clamp(2rem, 6svh, 4rem); }
       .scroll-cue { position: static; margin-top: .85rem; }
       .note, .night-copy { max-width: 36ch; }
-      .header-sky { height: 3.65rem; }
-      .header-sky .project-star { left: 82%; }
-      .night { padding-top: 3rem; }
+      .header-sky { height: 4.85rem; }
+      .night { padding-top: 5.55rem; }
     }
     @media (max-width: 32rem) {
       :root { --header: 5.35rem; }
@@ -138,11 +151,15 @@
       </div>
       <p class="renderer-status" role="status">Loading 3D terrain…</p>
       <div class="header-sky">
-        <button class="project-star" type="button" aria-label="Explore Runman" aria-expanded="false" aria-controls="runman-details" hidden></button>
+        <button class="project-star" type="button" aria-label="Explore Runman" aria-expanded="false" aria-controls="project-preview" data-project="runman" data-title="Runman" data-summary="A digital Walkman for making and sharing virtual tapes. Second place at the BYU–Idaho Hackathon." hidden></button>
+        <button class="project-star" type="button" aria-label="Explore Shepherd" aria-expanded="false" aria-controls="project-preview" data-project="shepherd" data-title="Shepherd" data-summary="A full-stack Firebase app built in 24 hours. Second place out of more than 30 hackathon teams." hidden></button>
+        <button class="project-star" type="button" aria-label="Explore Personal Finance Budget Application" aria-expanded="false" aria-controls="project-preview" data-project="budget" data-title="Personal Finance Budget Application" data-summary="A budgeting app with a C# REST API and live transaction imports through Plaid." hidden></button>
+        <button class="project-star" type="button" aria-label="Explore AI-Powered Study Notebook" aria-expanded="false" aria-controls="project-preview" data-project="study-notebook" data-title="AI-Powered Study Notebook" data-summary="A notebook that turns saved notes into practice quizzes with Gemini." hidden></button>
+        <button class="project-star" type="button" aria-label="Explore The Window Biz" aria-expanded="false" aria-controls="project-preview" data-project="window-biz" data-title="The Window Biz" data-summary="A responsive website for a window-washing business with a custom pricing calculator." hidden></button>
       </div>
       <div class="stops">
         <section class="stop" aria-labelledby="opening" data-current>
-          <h1 class="lake-title" id="opening">Software development <span>&amp; AI</span></h1>
+          <div><h1 class="lake-title" id="opening">Corbin Wamsley</h1><p class="lake-subtitle">My Portfolio</p></div>
           <p class="scroll-cue">Scroll to follow the trail</p>
         </section>
         <section class="stop" aria-labelledby="resume-title" inert>
@@ -161,7 +178,7 @@
         </section>
         <section class="stop stop--summit" aria-labelledby="about-title" inert>
           <div class="note waypoint-note">
-            <h2 id="about-title">Away from my desk</h2>
+            <h2 id="about-title">More about me</h2>
             <p>I love backpacking and traveling. Here are some of the experiences I’d like to share.</p>
             <a class="button" href="about.html">About me <span aria-hidden="true">→</span></a>
           </div>
@@ -170,12 +187,11 @@
           <div class="waypoint-note night-copy">
             <h2 id="projects-title">Projects</h2>
             <p>Select a star to explore my projects.</p>
-            <article class="project-details" id="runman-details" aria-labelledby="runman-title" hidden>
+            <article class="project-details" id="project-preview" aria-labelledby="preview-title" hidden>
               <button class="close-card" type="button" aria-label="Close project preview">×</button>
-              <h3 id="runman-title">Runman</h3>
-              <p>A digital Walkman for making and sharing virtual tapes. I worked on the backend and AWS integration.</p>
-              <p>Second place at the BYU–Idaho Hackathon.</p>
-              <a href="projects/runman/index.html">View case study <span aria-hidden="true">↗</span></a>
+              <h3 id="preview-title"></h3>
+              <p></p>
+              <a href="projects/index.html">View project <span aria-hidden="true">↗</span></a>
             </article>
           </div>
         </section>
@@ -201,7 +217,14 @@
         const ctx = canvas.getContext("2d");
         const stops = [...document.querySelectorAll(".stop")];
         const markers = [...document.querySelectorAll(".scroll-space > div")];
-        const star = document.querySelector(".project-star");
+        const projectStars = [...document.querySelectorAll(".project-star")].map(button => {
+          const label = document.createElement("span");
+          label.className = "project-star-label";
+          label.textContent = button.dataset.title;
+          label.setAttribute("aria-hidden", "true");
+          button.append(label);
+          return { button, dx: 0, dy: 0 };
+        });
         const skyLayer = document.querySelector(".header-sky");
         for (let i = 0; i < 26; i++) {
           const speck = document.createElement("span");
@@ -213,19 +236,81 @@
           speck.style.setProperty("--shine", .3 + noise(i + 618) * .58);
           skyLayer.append(speck);
         }
-        const details = document.getElementById("runman-details");
+        const details = document.getElementById("project-preview");
         const close = details.querySelector("button");
-        function showDetails(open) {
-          details.hidden = !open;
-          star.setAttribute("aria-expanded", String(open));
+        const previewTitle = details.querySelector("h3");
+        const previewSummary = details.querySelector("p");
+        const previewLink = details.querySelector("a");
+        let openStar, pointer;
+
+        function showDetails(button) {
+          const previous = openStar;
+          previous?.setAttribute("aria-expanded", "false");
+          openStar = button;
+          details.hidden = !button;
+          if (button) {
+            button.setAttribute("aria-expanded", "true");
+            previewTitle.textContent = button.dataset.title;
+            previewSummary.textContent = button.dataset.summary;
+            previewLink.href = "projects/index.html#" + button.dataset.project;
+          }
           measure();
-          (open ? close : star).focus({ preventScroll: true });
+          (button ? close : previous)?.focus({ preventScroll: true });
         }
-        star.addEventListener("click", () => showDetails(details.hidden));
-        close.addEventListener("click", () => showDetails(false));
+        for (const { button } of projectStars) {
+          button.addEventListener("click", () => showDetails(openStar === button ? undefined : button));
+        }
+        close.addEventListener("click", () => showDetails());
         document.addEventListener("keydown", event => {
-          if (event.key === "Escape" && !details.hidden) showDetails(false);
+          if (event.key === "Escape" && openStar && !openStar.hidden) showDetails();
         });
+        addEventListener("pointermove", event => {
+          pointer = event.pointerType === "touch" ? undefined : [event.clientX, event.clientY];
+        }, { passive: true });
+        addEventListener("pointerout", event => { if (!event.relatedTarget) pointer = undefined; });
+        addEventListener("blur", () => { pointer = undefined; });
+
+        function starNudge(x, y, cursor) {
+          if (!cursor) return [0, 0];
+          const awayX = x - cursor[0], awayY = y - cursor[1];
+          const distance = Math.hypot(awayX, awayY);
+          const strength = Math.max(0, 1 - distance / 106);
+          const scale = 13 * strength ** 2 / Math.max(14, distance);
+          return [awayX * scale, awayY * scale];
+        }
+
+        function nearestProjectStar(stars, cursor) {
+          if (!cursor) return;
+          let closest, distanceLimit = 30;
+          for (const star of stars) {
+            const distance = Math.hypot(star.viewportX + star.dx - cursor[0], star.viewportY + star.dy - cursor[1]);
+            if (distance < distanceLimit) {
+              closest = star;
+              distanceLimit = distance;
+            }
+          }
+          return closest;
+        }
+
+        function moveProjectStars(time, visible) {
+          const ease = reduced.matches ? 1 : 1 - Math.exp(-Math.min(50, time - lastStarTime) / 95);
+          lastStarTime = time;
+          const points = [];
+          const nearest = visible ? nearestProjectStar(projectStars, pointer) : undefined;
+          for (const star of projectStars) {
+            const nearby = star === nearest;
+            if (star.button.hidden !== !visible) star.button.hidden = !visible;
+            star.button.toggleAttribute("data-nearby", nearby);
+            if (!visible) continue;
+            const [aimX, aimY] = starNudge(star.viewportX, star.viewportY, reduced.matches ? undefined : pointer);
+            star.dx += (aimX - star.dx) * ease;
+            star.dy += (aimY - star.dy) * ease;
+            star.button.style.setProperty("--dx", star.dx.toFixed(2) + "px");
+            star.button.style.setProperty("--dy", star.dy.toFixed(2) + "px");
+            points.push([star.canvasX + star.dx * ratio, star.canvasY + star.dy * ratio, nearby]);
+          }
+          return points;
+        }
 
         const waypoints = [0, 1050, 2270, 3530, 4760];
         const finalZ = waypoints[waypoints.length - 1];
@@ -410,7 +495,7 @@
         let hikeProgress = hikeStart, lastHikeProgress = -1;
         let lakeInFrame = true;
         const castState = { crossingSeen: false, crossingExited: false, benchDeparted: false };
-        let ratio, starX, starY, skyHeight;
+        let ratio, skyHeight, skyOffset, lastStarTime = 0;
         const scenery = canvas.parentElement;
         const rendererStatus = document.querySelector(".renderer-status");
         let texturedScene, startupTimer, terrainReady = false;
@@ -861,8 +946,18 @@
           terrainTop = compact ? Math.max(0, Math.min(height - 1, Math.ceil((copyBottom + 16) * ratio))) : 0;
           const skyBounds = skyLayer.getBoundingClientRect();
           skyHeight = skyBounds.height * ratio;
-          starX = (skyBounds.width * (compact ? .82 : .76) + skyBounds.left - rect.left) * ratio;
-          starY = skyHeight * .39;
+          skyOffset = (skyBounds.top - rect.top) * ratio;
+          const rows = [.34, .64, .29, .57, .36];
+          projectStars.forEach((star, index) => {
+            const across = compact ? .10 + .20 * index : .53 + .093 * index;
+            const localX = skyBounds.width * across, localY = skyBounds.height * rows[index];
+            star.viewportX = skyBounds.left + localX;
+            star.viewportY = skyBounds.top + localY;
+            star.canvasX = (star.viewportX - rect.left) * ratio;
+            star.canvasY = (star.viewportY - rect.top) * ratio;
+            star.button.style.left = localX + "px";
+            star.button.style.top = localY + "px";
+          });
           lastZ = -1;
         }
         function frame(time) {
@@ -919,6 +1014,8 @@
             if (animateArt) lastArtFrame = time;
             const darkness = smooth(waypoints[3], finalZ, camera.z);
             const sunset = smooth(2860, waypoints[3], camera.z);
+            const currentStop = waypoints.findIndex((z, index) => Math.abs(camera.z - z) < (index === 0 ? 290 : 310));
+            const projectPoints = moveProjectStars(time, darkness >= .9 && currentStop === 4);
             scenery.style.setProperty("--clouds", .84 * smooth(2320, 3210, camera.z) * (1 - smooth(3750, finalZ, camera.z)));
             scenery.style.setProperty("--sun-height", 30 + smooth(2960, 4410, camera.z) * 27 + "%");
             scenery.style.setProperty("--sun-visibility", sunset * (1 - smooth(3800, 4440, camera.z)));
@@ -929,7 +1026,7 @@
                   width: canvas.width, height: canvas.height, unit, centerX, centerY, terrainTop,
                   x: camera.x, z: camera.z, elevation: camera.height, pitch: camera.pitch, yaw: camera.yaw,
                   darkness, sunset, time: sceneTime, bridgeWalk, summit, cast, lakeInFrame,
-                  ratio, starX, starY, skyHeight,
+                  ratio, projectPoints, skyHeight, skyOffset,
                   lakeAt,
                   bridgeAt: [bridgeX, bridgeY, bridgeZ],
                   carAt: [pathX(finalZ) + 81, surface(finalZ), finalZ + 23],
@@ -946,7 +1043,6 @@
             document.documentElement.classList.toggle("night-text", darkness >= .65);
             const glow = Math.max(0, (darkness - .5) * 2);
             skyLayer.style.setProperty("--sky-opacity", glow);
-            const currentStop = waypoints.findIndex((z, index) => Math.abs(camera.z - z) < (index === 0 ? 290 : 310));
             if (activeStop !== currentStop) {
               activeStop = currentStop;
               for (const [index, stop] of stops.entries()) {
@@ -954,17 +1050,17 @@
                 stop.inert = index !== currentStop;
               }
             }
-            star.hidden = darkness < .9 || currentStop !== 4;
             lastZ = camera.z;
             lastHikeProgress = hikeProgress;
-          }
+          } else if ((!texturedScene || reduced.matches) && !projectStars[0].button.hidden) moveProjectStars(time, true);
           requestAnimationFrame(frame);
         }
         measure();
         if (window.createTexturedTrail) {
           startupTimer = setTimeout(useCanvas, 5000);
           window.createTexturedTrail(scenery, { pathX, groundWidth, surface, waypoints, mountainRelief, rockyTerrain,
-            trailWidth, summitPosition, hikeStart, rockTrailPoint, rockTrailStart, rockTrailEnd, snowCover, snowDepth }).then(scene => {
+            trailWidth, summitPosition, hikeStart, rockTrailPoint, rockTrailStart, rockTrailEnd, snowCover, snowDepth,
+            projectStarCount: projectStars.length }).then(scene => {
             if (terrainReady) {
               scene.dispose();
               return;
