@@ -20,7 +20,7 @@
   for (const link of document.querySelectorAll('[data-link]')) {
     const path = read(link.dataset.link)?.trim();
     if (!path) continue;
-    link.href = siteUrl(path);
+    link.href = siteUrl(link.dataset.viewer || path);
     link.removeAttribute('aria-disabled');
   }
 
@@ -42,6 +42,14 @@
       }
       return figure;
     }));
+  }
+
+  const resumeViewer = document.querySelector('[data-resume-viewer]');
+  const resume = content.resume.trim();
+  if (resumeViewer && resume) {
+    resumeViewer.querySelector('object').data = siteUrl(resume);
+    resumeViewer.hidden = false;
+    document.querySelector('[data-resume-empty]').hidden = true;
   }
 
   const learning = document.querySelector('[data-list="learning"]');
