@@ -1,6 +1,6 @@
 window.portfolioContent = {
   name: 'Corbin Wamsley',
-  resume: '',
+  resume: 'media/resume/Corbin Wamsley - Portfolio Resume.pdf',
   github: 'https://github.com/corbinwamz',
   linkedin: 'https://www.linkedin.com/in/corbin-wamsley/',
   learning: [

@@ -80,6 +80,9 @@ nav a[href]:hover, nav a[aria-current] { background: var(--panel-hover); color: 
 .project-facts dd { margin: .2rem 0 0; }
 .learning-list { display: grid; gap: .85rem; margin-top: 1.45rem; }
 .learning-list article { display: grid; gap: .55rem; padding-block: 1.15rem; border-top: 1px solid var(--line); }
+.resume-viewer { margin-top: 1.35rem; }
+.resume-viewer .actions { margin: 0 0 1rem; }
+.resume-viewer object { display: block; width: 100%; height: max(28rem, 75svh); border: 1px solid var(--line); border-radius: .45rem; background: var(--panel); }
 
 .section { display: grid; gap: 1.15rem; padding-block: 1.5rem 1.9rem; border-top: 1px solid var(--line); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
