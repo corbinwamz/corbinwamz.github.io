@@ -4,7 +4,14 @@ window.portfolioContent = {
   github: 'https://github.com/corbinwamz',
   linkedin: 'https://www.linkedin.com/in/corbin-wamsley/',
   learning: [
-    // { title: 'Topic', description: 'What I am trying and what I have learned.' },
+    {
+      title: 'Building an agent harness for my NPU',
+      description:
+        'I’m building my own agent harness because I couldn’t find one that worked with OpenVINO, the runtime I use to run supported models on my NPU. ' +
+        'When I send a prompt, the harness passes it to an API on my computer, and the API sends it to the model. ' +
+        'The model can reply or ask to run a command. The command runs in a Linux VM, which is the sandbox. ' +
+        'The harness sends the command output back to the model so it can decide whether to run another command or give me an answer.',
+    },
   ],
   travelPhotos: [
     {
